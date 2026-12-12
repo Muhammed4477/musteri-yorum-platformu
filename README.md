@@ -1,347 +1,194 @@
 <div align="center">
 
-# 🧠 MüşteriYorum Yönetim Platformu
+# MüşteriYorum AI — Yapay Zeka Dersi Projesi
+### Türkçe Müşteri Yorumlarında Duygu Analizi ve Konu Sınıflandırma Servisi (NLP + FastAPI)
 
-### Türkçe Müşteri Yorumlarında Yapay Zeka Destekli Duygu Analizi
+![Python](https://img.shields.io/badge/Python-3.10%2B-3776AB?style=for-the-badge&logo=python&logoColor=white)
+![FastAPI](https://img.shields.io/badge/FastAPI-009688?style=for-the-badge&logo=fastapi&logoColor=white)
+![scikit-learn](https://img.shields.io/badge/scikit--learn-F7931E?style=for-the-badge&logo=scikitlearn&logoColor=white)
+![Ders](https://img.shields.io/badge/Ders-Yapay%20Zeka-2563EB?style=for-the-badge)
+![License](https://img.shields.io/badge/Lisans-MIT-slate?style=for-the-badge)
 
-[![Python](https://img.shields.io/badge/Python-3.10+-3776AB?style=for-the-badge&logo=python&logoColor=white)](https://python.org)
-[![Node.js](https://img.shields.io/badge/Node.js-18+-339933?style=for-the-badge&logo=nodedotjs&logoColor=white)](https://nodejs.org)
-[![FastAPI](https://img.shields.io/badge/FastAPI-009688?style=for-the-badge&logo=fastapi&logoColor=white)](https://fastapi.tiangolo.com)
-[![PostgreSQL](https://img.shields.io/badge/PostgreSQL-4169E1?style=for-the-badge&logo=postgresql&logoColor=white)](https://postgresql.org)
-[![scikit-learn](https://img.shields.io/badge/scikit--learn-F7931E?style=for-the-badge&logo=scikitlearn&logoColor=white)](https://scikit-learn.org)
-
-**İki dersin mikroservis mimarisiyle birleşimi:**  
-İnternet Programcılığı (Node.js + PostgreSQL) × Yapay Zeka (NLP + FastAPI)
-
----
-
-**Geliştirici:** [Muhammed Çelik](https://www.linkedin.com/in/muhammed-%C3%A7elik-766915286/) &nbsp;|&nbsp; Yapay Zeka & İnternet Programcılığı Dersi Projesi
+**Geliştirici:** [Muhammed Çelik](https://www.linkedin.com/in/muhammed-%C3%A7elik-766915286/) · **Ders:** Yapay Zeka Dersi Dönem Projesi  
+**Web Platformu Deposu:** [`musteri-yorum-platformu-web`](https://github.com/Muhammed4477/musteri-yorum-platformu-web)
 
 </div>
 
 ---
 
-## 📋 İçindekiler
+## Proje Hakkında
 
-- [Proje Hakkında](#-proje-hakkında)
-- [Özellikler](#-özellikler)
-- [Sistem Mimarisi](#-sistem-mimarisi)
-- [Kullanılan Teknolojiler](#-kullanılan-teknolojiler)
-- [Kurulum](#-kurulum)
-- [Kullanım](#-kullanım)
-- [Yapay Zeka Modeli](#-yapay-zeka-modeli)
-- [API Dokümantasyonu](#-api-dokümantasyonu)
-- [Ekran Görüntüleri](#-ekran-görüntüleri)
-- [Katkıda Bulunma](#-katkıda-bulunma)
-- [Geliştirici](#-geliştirici)
+Bu depo, **Yapay Zeka Dersi** kapsamında geliştirilen **Türkçe Doğal Dil İşleme (NLP)** tabanlı duygu analizi ve konu sınıflandırma servisini içerir. E-ticaret ve işletme yorumlarını **olumlu / olumsuz / nötr** duygu sınıflarına ayırır ve yorumun ilgili olduğu **konuyu** (`hizmet`, `fiyat`, `urun`, `hijyen`, `teslimat`) güven skoru ile birlikte tahmin eder.
+
+Servis, mikroservis mimarisiyle [`musteri-yorum-platformu-web`](https://github.com/Muhammed4477/musteri-yorum-platformu-web) web uygulamasına HTTP (`POST /api/analyze`) üzerinden entegre olacak şekilde tasarlanmıştır; aynı zamanda tek başına da FastAPI + Swagger UI üzerinden kullanılabilir.
 
 ---
 
-## 🎯 Proje Hakkında
+## NLP İşleme ve Eğitim Mimarisi
 
-**MüşteriYorum Yönetim Platformu**, kafe, restoran, kuaför ve otel gibi KOBİ'lerin müşteri yorumlarını otomatik olarak analiz eden, web tabanlı bir yönetim sistemidir.
-
-### Çözdüğü Problem
-
-Türkiye'deki küçük işletmeler günlük yüzlerce müşteri yorumu alır; ancak:
-- Yorumları manuel okumak zaman alıcıdır
-- Hangi konularda şikayet aldıkları net görünmez
-- Olumlu/olumsuz yorum oranını takip edemezler
-
-Bu platform, **yapay zeka destekli duygu analizi**, **görsel raporlar** ve **kategori bazlı filtreleme** ile bu sorunları otomatik çözer.
-
----
-
-## ✨ Özellikler
-
-| Özellik | Açıklama |
-|---|---|
-| 🤖 **Duygu Analizi** | Her yorum otomatik olumlu / olumsuz / nötr olarak etiketlenir |
-| 🏷️ **Konu Sınıflandırma** | Hizmet, Fiyat, Ürün, Hijyen, Teslimat kategorileri |
-| 📊 **Görsel Dashboard** | Pasta, çubuk ve trend grafikleri (Chart.js) |
-| 📁 **Toplu Yükleme** | CSV / Excel dosyasıyla yüzlerce yorum bir anda yüklenir |
-| 📄 **Rapor İndirme** | PDF ve Excel formatında rapor çıktısı |
-| 👥 **3 Rol Sistemi** | Müşteri, İşletme Sahibi, Admin rolleri |
-| 🔐 **JWT Kimlik Doğrulama** | Güvenli, stateless oturum yönetimi |
-| 🌐 **Mikroservis Mimarisi** | Node.js backend ↔ FastAPI YZ servisi |
-
----
-
-## 🏗️ Sistem Mimarisi
-
-```
-┌─────────────────────────────────────┐
-│          KULLANICI                  │
-│  (Müşteri / İşletme Sahibi / Admin) │
-└───────────────┬─────────────────────┘
-                │ HTTPS
-                ▼
-┌─────────────────────────────────────┐
-│     WEB ARAYÜZ (Frontend)           │
-│   HTML5 + Bootstrap 5 + Chart.js    │
-└───────────────┬─────────────────────┘
-                │ fetch() + JWT Token
-                ▼
-┌─────────────────────────────────────┐
-│       NODE.JS BACKEND               │
-│     Express + Sequelize + JWT       │
-│           Port: 3000                │
-└──┬───────────────────────────┬──────┘
-   │                           │
-   │ Sequelize ORM             │ HTTP fetch
-   ▼                           ▼
-┌──────────────┐     ┌──────────────────┐
-│  PostgreSQL  │     │   FASTAPI (YZ)   │
-│ musteri_yorum│     │    Port: 8000    │
-│   6 tablo   │     │ Python + sklearn  │
-└──────────────┘     └─────────┬────────┘
-                               ▼
-                    ┌────────────────────┐
-                    │    NLP MODELİ      │
-                    │ Logistic Regress.  │
-                    │ TF-IDF (440k veri) │
-                    │   F1: 0.8965       │
-                    └────────────────────┘
+```mermaid
+flowchart LR
+    A[Ham Türkçe Yorum] --> B[Metin Temizleme & Normalizasyon]
+    B --> C[Duygu Kuvvetlendirici Korumalı Stopwords + Stemming]
+    C --> D[TF-IDF Vektörizasyon 1-2 gram]
+    D --> E[SMOTE Sınıf Dengeleme]
+    E --> F1[Lojistik Regresyon]
+    E --> F2[Multinomial Naive Bayes]
+    F1 --> G[Joblib Model & Vektörizer]
+    G --> H[FastAPI /api/analyze]
 ```
 
-**Veri Akışı:**
-1. Müşteri tarayıcıdan yorum yazar
-2. JS → `POST /api/musteri/yorum` isteği atar (JWT token ile)
-3. Node.js yorumu PostgreSQL'e kaydeder
-4. Node.js, FastAPI'ye `POST /api/analyze` isteği atar
-5. FastAPI model üzerinden tahmin yapar
-6. Sonuç (`duygu`, `konu_etiketi`, `guven_skoru`) döner
-7. Node.js sonucu `analysis_results` tablosuna kaydeder
-8. İşletme sahibi dashboard'da yorumu duygu rozeti ile görür
+### Öne Çıkan Özellikler
+
+- **Türkçeye Özel Ön İşleme:** Türkçe karakter normalizasyonu, `TurkishStemmer` kök bulma ve `çok`, `hiç`, `daha`, `en`, `ama`, `fakat` gibi **duygu kuvvetlendirici kelimeleri koruyan** özel stopword listesi.
+- **Sınıf Dengesizliği Çözümü:** `imbalanced-learn` (`SMOTE`) ve `class_weight="balanced"` ile azınlık sınıflarında (olumsuz/nötr) yüksek kapsama.
+- **Model Karşılaştırması:** **Multinomial Naive Bayes** ve **Lojistik Regresyon** modellerinin Accuracy, Makro F1 ve Confusion Matrix metrikleriyle kıyaslanması.
+- **Konu Sınıflandırma:** Duygu tahminine ek olarak `hizmet`, `fiyat`, `urun`, `hijyen`, `teslimat` konu etiketi tespiti.
+- **Canlı REST API:** FastAPI + Pydantic doğrulama + otomatik Swagger UI (`/docs`) + sağlık kontrolü (`/api/health`).
 
 ---
 
-## 🛠️ Kullanılan Teknolojiler
+## Model Performansı ve Görselleştirmeler
 
-### Backend
-| Teknoloji | Versiyon | Kullanım Amacı |
-|---|---|---|
-| Node.js | 18+ | Sunucu runtime |
-| Express.js | 4.x | REST API framework |
-| Sequelize | 6.x | ORM (PostgreSQL bağlantısı) |
-| jsonwebtoken | — | JWT kimlik doğrulama |
-| bcryptjs | — | Şifre hashleme |
-| multer | — | Dosya yükleme |
-| pdfkit | — | PDF rapor oluşturma |
-| xlsx | — | Excel okuma/yazma |
+| Model | Accuracy | F1-Score | Durum |
+| :--- | :---: | :---: | :---: |
+| Multinomial Naive Bayes | `0.8624` | `0.8589` | Baseline |
+| **Lojistik Regresyon (TF-IDF + SMOTE)** | **`0.8973`** | **`0.8965`** | **Seçilen Model** |
 
-### Yapay Zeka Servisi
-| Teknoloji | Kullanım Amacı |
-|---|---|
-| Python 3.10+ | ML ekosistemi |
-| FastAPI | REST API (YZ servisi) |
-| scikit-learn | Logistic Regression + TF-IDF |
-| joblib | Model serileştirme (.pkl) |
-| pandas | Veri işleme |
+### Model Karşılaştırma Grafiği
 
-### Frontend
-| Teknoloji | Kullanım Amacı |
-|---|---|
-| HTML5 / CSS3 | Sayfa yapısı ve stiller |
-| Bootstrap 5 | Responsive UI bileşenleri |
-| Vanilla JavaScript | Dinamik davranış, API çağrıları |
-| Chart.js | Grafikler (pasta, çubuk, çizgi) |
+<p align="center">
+  <img src="sentiment-analysis/figures/model_karsilastirma.png" alt="Model Karşılaştırma Grafiği" width="760">
+</p>
 
-### Veritabanı
-| Teknoloji | Kullanım Amacı |
-|---|---|
-| PostgreSQL 14+ | Ana ilişkisel veritabanı |
+### Karmaşıklık Matrisleri (Confusion Matrix)
+
+| Lojistik Regresyon | Multinomial Naive Bayes |
+| :---: | :---: |
+| ![Lojistik Regresyon Confusion Matrix](sentiment-analysis/figures/confusion_matrix_lojistik_regresyon.png) | ![Naive Bayes Confusion Matrix](sentiment-analysis/figures/confusion_matrix_naive_bayes.png) |
 
 ---
 
-## 🚀 Kurulum
+## Kullanılan Teknolojiler
 
-### Gereksinimler
+| Kategori | Teknolojiler |
+| :--- | :--- |
+| **Programlama Dili** | Python 3.10+ |
+| **Makine Öğrenmesi** | `scikit-learn`, `imbalanced-learn` (SMOTE), `numpy`, `pandas`, `joblib` |
+| **Doğal Dil İşleme (NLP)** | `nltk`, `TurkishStemmer`, TF-IDF Vectorizer |
+| **API & Sunucu** | `fastapi`, `uvicorn`, `pydantic` |
+| **Görselleştirme** | `matplotlib`, `seaborn` |
+
+---
+
+## Kurulum ve Çalıştırma
+
+### 1. Depoyu Klonlayın ve Sanal Ortam Oluşturun
 
 ```bash
-node --version   # 18+ olmalı
-python --version # 3.10+ olmalı
-psql --version   # PostgreSQL 14+ olmalı
+git clone https://github.com/Muhammed4477/musteri-yorum-platformu.git
+cd musteri-yorum-platformu/sentiment-analysis
+
+python3 -m venv .venv
+source .venv/bin/activate   # Windows: .venv\Scripts\activate
+pip install -r requirements.txt
 ```
 
-
-
-## 🤖 Yapay Zeka Modeli
-
-### Veri Seti
-
-| Özellik | Detay |
-|---|---|
-| Kaynak | [Hepsiburada Türkçe Sentiment (Kaggle)](https://www.kaggle.com/datasets/savasy/ttc4900) |
-| Boyut | ~440.000 yorum |
-| Sınıflar | Olumlu / Olumsuz / Nötr |
-| Format | CSV (metin + yıldız puanı) |
-
-### Model Karşılaştırması
-
-| Model | Accuracy | F1-Score | Seçim |
-|---|---|---|---|
-| Naive Bayes | 0.8624 | 0.8589 | ✗ |
-| **Logistic Regression** | **0.8973** | **0.8965** | **✓** |
-
-### Ön İşleme Pipeline'ı
-
-```
-Ham Türkçe Yorum
-      ↓
-Türkçe karakter normalizasyonu
-      ↓
-Küçük harfe çevirme + noktalama temizleme
-      ↓
-Stop-words çıkarma (ve, bir, için, ama...)
-      ↓
-TF-IDF Vektorizasyon (n-gram: 1-2)
-      ↓
-Logistic Regression (class_weight='balanced')
-      ↓
-Tahmin: { duygu, konu_etiketi, guven_skoru }
-```
-
-### Fallback Mekanizması
-
-YZ servisi çalışmazsa (timeout, hata) Node.js kelime tabanlı basit bir mock analiz yapar — demo sırasında YZ servisi olmasa bile platform çalışmaya devam eder.
-
----
-
-## 📡 API Dokümantasyonu
-
-Tüm istekler `Content-Type: application/json` ile yapılır.  
-Korumalı endpoint'ler `Authorization: Bearer <jwt>` başlığı gerektirir.
-
-### Auth Endpoint'leri
-
-| Metod | URL | Açıklama | Yetki |
-|---|---|---|---|
-| POST | `/api/auth/register` | Yeni kullanıcı kaydı | Public |
-| POST | `/api/auth/login` | Giriş yapma | Public |
-| GET | `/api/auth/me` | Mevcut kullanıcı bilgisi | Login |
-| PUT | `/api/auth/me` | Profil güncelleme | Login |
-
-### Yorum Endpoint'leri
-
-| Metod | URL | Açıklama |
-|---|---|---|
-| GET | `/api/reviews` | Yorumları listele (filtreli) |
-| POST | `/api/reviews` | Manuel yorum ekle |
-| PUT | `/api/reviews/:id` | Yorum güncelle |
-| DELETE | `/api/reviews/:id` | Yorum sil |
-| POST | `/api/reviews/upload` | CSV/Excel ile toplu yükleme |
-
-### Analiz Endpoint'leri
-
-| Metod | URL | Açıklama |
-|---|---|---|
-| GET | `/api/analysis/summary` | Duygu/konu/trend özeti |
-| GET | `/api/analysis/reviews-by?duygu=olumlu` | Duyguya göre yorumlar |
-| POST | `/api/analysis/trigger` | Seçili yorumları yeniden analiz et |
-| GET | `/api/analysis/negative` | Sadece olumsuz yorumlar |
-
-### YZ Servisi
+### 2. Modelleri Yeniden Eğitme ve Değerlendirme *(Opsiyonel — eğitilmiş modeller repoda mevcuttur)*
 
 ```bash
-POST http://localhost:8000/api/analyze
+# Duygu + konu modellerini eğit (sentiment_model.joblib, topic_model.joblib)
+python train.py
 
-# İstek:
-{"text": "Kahve harikaydı, servis biraz yavaştı."}
+# Modüler eğitim ve grafik üretimi (Naive Bayes vs Lojistik Regresyon)
+python src/train.py
+python src/evaluate.py
+```
 
-# Yanıt:
+### 3. FastAPI Servisini Başlatma
+
+```bash
+# v2.0 — Duygu + Konu ML modeli (önerilen)
+uvicorn app:app --host 0.0.0.0 --port 8000 --reload
+
+# veya v1.0 — Modüler API sürümü
+uvicorn api.main:app --host 0.0.0.0 --port 8000 --reload
+```
+
+Servis ayağa kalktıktan sonra etkileşimli Swagger dokümantasyonu: `http://localhost:8000/docs`
+
+### 4. Örnek API İsteği
+
+```bash
+curl -X POST http://localhost:8000/api/analyze \
+  -H "Content-Type: application/json" \
+  -d '{"text": "Kahve harikaydı ama servis biraz yavaştı."}'
+```
+
+Örnek yanıt:
+
+```json
 {
   "duygu": "olumlu",
-  "konu": "Hizmet",
+  "konu": "hizmet",
   "guven_skoru": 0.87,
-  "ozet": "Müşteri kahveden memnun, servisten şikayetçi."
+  "duygu_olasiliklari": {
+    "olumlu": 0.87,
+    "notr": 0.08,
+    "olumsuz": 0.05
+  }
 }
 ```
 
-> Tüm endpoint'ler için: `http://localhost:8000/docs` (Swagger UI)
+### 5. Web Platformu ile Entegrasyon
+
+Web uygulamasının (`.env` dosyasında) şu değişkenle bu servise bağlanması yeterlidir:
+
+```env
+YZ_API_URL=http://localhost:8000/api/analyze
+```
 
 ---
 
-## 📁 Proje Yapısı
+## Proje Yapısı
 
-```
+```text
 musteri-yorum-platformu/
-├── server.js               # Ana Express uygulaması
-├── package.json
-├── .env                    # Gizli değişkenler (git'e eklenmez)
-│
-├── config/
-│   └── db.js               # Sequelize bağlantısı
-│
-├── models/                 # Veritabanı modelleri
-│   ├── User.js
-│   ├── Business.js
-│   ├── Review.js
-│   ├── AnalysisResult.js
-│   ├── Category.js
-│   └── BulkUpload.js
-│
-├── middleware/
-│   ├── auth.js             # JWT doğrulama
-│   └── role.js             # Rol kontrolü
-│
-├── routes/                 # API endpoint'leri
-│   ├── auth.js
-│   ├── reviews.js
-│   ├── analysis.js
-│   ├── reports.js
-│   ├── admin.js
-│   ├── businesses.js
-│   └── musteri.js
-│
-├── public/                 # Frontend (HTML/CSS/JS)
-│   ├── index.html
-│   ├── login.html
-│   ├── dashboard/
-│   ├── reviews/
-│   ├── analysis/
-│   ├── reports/
-│   ├── admin/
-│   ├── musteri/
-│   ├── css/style.css
-│   └── js/
-│       ├── main.js
-│       └── charts.js
-│
-└── sentiment-analysis/     # Yapay Zeka Mikroservisi
+├── README.md                                  # Proje ana dokümantasyonu
+├── LICENSE                                    # MIT Lisansı
+├── .gitignore                                 # Gizli dosya, IDE ve önbellek kuralları
+└── sentiment-analysis/
+    ├── app.py                                 # FastAPI v2.0 sunucusu (duygu + konu ML)
+    ├── train.py                               # Uçtan uca duygu & konu eğitim betiği
+    ├── requirements.txt                       # Python bağımlılıkları
+    ├── README.md                              # Modül kullanım notları
     ├── api/
-    │   └── main.py         # FastAPI uygulaması
-    ├── models/
-    │   └── model.pkl       # Eğitilmiş model
-    ├── train.py            # Model eğitimi
-    ├── predict.py          # Tahmin fonksiyonu
-    └── requirements.txt
+    │   └── main.py                            # FastAPI v1.0 (modüler src/ entegrasyonu)
+    ├── src/
+    │   ├── preprocess.py                      # Türkçe metin ön işleme & TF-IDF pipeline
+    │   ├── train.py                           # Naive Bayes & Lojistik Regresyon eğitimi
+    │   ├── evaluate.py                        # Metrik hesaplama ve grafik üretimi
+    │   └── predict.py                         # Tekil yorum tahmin modülü
+    ├── models/                                # Eğitilmiş modeller ve vektörizerler (.joblib / .pkl)
+    ├── figures/                               # Confusion matrix ve karşılaştırma grafikleri (.png)
+    └── data/
+        └── yorumlar.csv/                      # Eğitim ve test veri setleri (train.csv / test.csv)
 ```
 
 ---
 
-## 👨‍💻 Geliştirici
+## Kaynaklar
 
-<div align="center">
-
-### Muhammed Çelik
-
-[![LinkedIn](https://img.shields.io/badge/LinkedIn-0A66C2?style=for-the-badge&logo=linkedin&logoColor=white)](https://www.linkedin.com/in/muhammed-%C3%A7elik-766915286/)
-
-*Bilgisayar Mühendisliği öğrencisi — Yapay Zeka & Web Geliştirme*
-
-</div>
+- **Yapay Zeka Dersi Proje Kapsamı** — Türkçe NLP, denetimli sınıflandırma, sınıf dengeleme ve model değerlendirme.
+- [Hepsiburada Türkçe Müşteri Yorumları Veri Seti (Kaggle)](https://www.kaggle.com/datasets/burhanbilenn/turkish-customer-reviews-for-binary-classification)
+- [scikit-learn Dokümantasyonu](https://scikit-learn.org/stable/)
+- [imbalanced-learn (SMOTE) Dokümantasyonu](https://imbalanced-learn.org/stable/)
+- [FastAPI Resmi Dokümantasyonu](https://fastapi.tiangolo.com/)
+- [NLTK Dokümantasyonu](https://www.nltk.org/)
 
 ---
 
-## 📜 Lisans
+## Geliştirici ve Lisans
 
-Bu proje eğitim amaçlı geliştirilmiştir.
-
----
-
-<div align="center">
-
-**⭐ Beğendiyseniz yıldız vermeyi unutmayın!**
-
-</div>
+- **Muhammed Çelik** — [GitHub](https://github.com/Muhammed4477) · [LinkedIn](https://www.linkedin.com/in/muhammed-%C3%A7elik-766915286/)
+- Bu proje [MIT Lisansı](LICENSE) altında lisanslanmıştır.

@@ -158,10 +158,10 @@ async def lifespan(app: FastAPI):
 # FASTAPI UYGULAMASI
 # ════════════════════════════════════════════════════════════════════════════
 app = FastAPI(
-    title="Türkçe Duygu & Konu Analizi API",
+    title="Türkçe Duygu & Konu Analizi API — Yapay Zeka Dersi Projesi",
     description=(
-        "Hepsiburada ürün yorumları için Lojistik Regresyon + TF-IDF + SMOTE "
-        "tabanlı duygu ve konu sınıflandırma servisi."
+        "Yapay Zeka Dersi Projesi kapsamında geliştirilen, Lojistik Regresyon + "
+        "TF-IDF + SMOTE tabanlı Türkçe müşteri yorumu duygu ve konu sınıflandırma servisi."
     ),
     version="2.0.0",
     lifespan=lifespan,

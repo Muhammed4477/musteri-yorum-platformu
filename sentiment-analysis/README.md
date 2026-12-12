@@ -1,6 +1,6 @@
-# Türkçe Müşteri Yorumlarında Duygu Analizi
+# Türkçe Müşteri Yorumlarında Duygu Analizi — Yapay Zeka Dersi Projesi
 
-Müşteri yorumlarını **olumlu / olumsuz / notr** olarak sınıflandıran ve **konu** (hizmet, fiyat, ürün, hijyen, teslimat) tespiti yapan NLP pipeline'ı.
+Yapay Zeka dersi kapsamında geliştirilen, müşteri yorumlarını **olumlu / olumsuz / nötr** olarak sınıflandıran ve **konu** (`hizmet`, `fiyat`, `urun`, `hijyen`, `teslimat`) tespiti yapan Türkçe NLP pipeline'ı ve FastAPI servisi.
 
 ## Proje Yapısı
 

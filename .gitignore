@@ -1,0 +1,31 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.egg-info/
+.pytest_cache/
+.venv/
+venv/
+env/
+
+# Ortam değişkenleri ve gizli anahtarlar (ASLA commit etmeyin)
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+
+# IDE ve Editör dosyaları
+.idea/
+.vscode/
+*.iml
+*.swp
+*.swo
+
+# İşletim sistemi dosyaları
+.DS_Store
+Thumbs.db
+
+# Jupyter ve log dosyaları
+.ipynb_checkpoints/
+*.log

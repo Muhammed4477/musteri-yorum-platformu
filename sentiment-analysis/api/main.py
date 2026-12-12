@@ -59,8 +59,8 @@ async def lifespan(app: FastAPI):
 # ---------------------------------------------------------------------------
 
 app = FastAPI(
-    title="Türkçe Duygu Analizi API",
-    description="Türkçe müşteri yorumlarında duygu ve konu sınıflandırması",
+    title="Türkçe Duygu Analizi API — Yapay Zeka Dersi Projesi",
+    description="Yapay Zeka Dersi Projesi kapsamında Türkçe müşteri yorumlarında duygu ve konu sınıflandırma servisi",
     version="1.0.0",
     lifespan=lifespan,
 )
